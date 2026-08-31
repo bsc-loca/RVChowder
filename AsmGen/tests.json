@@ -1,0 +1,195 @@
+{
+  "BtbTest": [
+    {
+      "spacing": 4,
+      "branchType": "Unconditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 8,
+      "branchType": "Unconditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 16,
+      "branchType": "Unconditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 32,
+      "branchType": "Unconditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 64,
+      "branchType": "Unconditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 4,
+      "branchType": "Conditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 8,
+      "branchType": "Conditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 16,
+      "branchType": "Conditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    },
+    {
+      "spacing": 32,
+      "branchType": "Conditional",
+      "iterations": 10000,
+      "warmupIterations": 1
+    }
+  ],
+  "BranchHistoryTest": [
+    {
+      "iterations": 100
+    }
+  ],
+  "IntRfTest": [
+    {
+      "low": 120,
+      "high": 140,
+      "step": 2,
+      "initialDependentBranch": false,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "FpRfTest": [
+    {
+      "low": 120,
+      "high": 140,
+      "step": 2,
+      "initialDependentBranch": false,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "LdqTest": [
+    {
+      "low": 10,
+      "high": 128,
+      "step": 2,
+      "initialDependentBranch": false,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "StqTest": [
+    {
+      "low": 10,
+      "high": 128,
+      "step": 2,
+      "initialDependentBranch": false,
+      "spacing": 16,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "AddSchedTest": [
+    {
+      "low": 1,
+      "high": 100,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "MulSchedTest": [
+    {
+      "low": 4,
+      "high": 64,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "JumpSchedTest": [
+    {
+      "low": 4,
+      "high": 64,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "LoadSchedTest": [
+    {
+      "low": 4,
+      "high": 72,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "MixLoadStoreSched": [
+    {
+      "low": 20,
+      "high": 150,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "StoreSchedTest": [
+    {
+      "low": 4,
+      "high": 72,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "FaddSchedTest": [
+    {
+      "low": 1,
+      "high": 60,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "FmulSchedTest": [
+    {
+      "low": 30,
+      "high": 250,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "ReturnStackTest": [
+    {
+      "low": 1,
+      "high": 64,
+      "step": 2,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ],
+  "RobTest": [
+    {
+      "low": 250,
+      "high": 270,
+      "step": 2,
+      "initialDependentBranch": false,
+      "iterations": 100,
+      "warmupIterations": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "AsmGen": {
+      "commandName": "Project",
+      "commandLineArgs": "C:\\_git\\val-bench\\ports\\clamchowder\\_AsmGen\\tests.json\r\nautocopy"
+    }
+  }
+}
