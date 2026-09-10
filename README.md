@@ -14,9 +14,9 @@ The repository includes the follwing modifications to the Microbenchmark Generat
 
 # Building
 
-C# solution in [AsmGen](AsmGen) can be opened with Visual Studio 2022. After building with Visual Studio, call the resulting executable with `AsmGen <json_file> [output_directory]` to generate the benchmarks.
+The Visual Studio solution in [AsmGen](AsmGen) directory can be opened with Visual Studio 2022. After building with Visual Studio, call the resulting executable with `AsmGen <json_file> [output_directory]` to generate the benchmark sources.
 
-Provided [Makefile](Makefile) generates and builds individual .elf files for each benchmark, assuming that (.NET for Linux)[https://learn.microsoft.com/en-us/dotnet/core/install/linux] is installed. Baremetal binaries for all benchmarks specified in [AsmGen/tests.json](AsmGen/tests.json) can be built with:
+The provided [Makefile](Makefile) generates and builds individual .elf files for each benchmark, assuming that (.NET for Linux)[https://learn.microsoft.com/en-us/dotnet/core/install/linux] is installed. Baremetal binaries for all benchmarks specified in [AsmGen/tests.json](AsmGen/tests.json) can be built with:
 
 
     $ git clone https://github.com/riscv/riscv-tests    
@@ -26,6 +26,6 @@ Generated sources will appear in `AsmGen/output` directory, and executable .risc
 
 # Test with Spike
 
-
+The resulting benchmarks can be directly executed in Spike RISC-V ISA emulator. After installing spike, as per [https://github.com/riscv-software-src/riscv-isa-sim], run them using spike with `spike bin\<<benchmark_name.elf>>`
 
 
