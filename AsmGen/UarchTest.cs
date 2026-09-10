@@ -62,12 +62,12 @@ namespace AsmGen
             }
 
             // Add header
-            sb.AppendLine("write_csr(mcountinhibit, -1);");
-            sb.AppendLine("hpm_snapshot_t snap;");
-            sb.AppendLine("char buf[2048];");
-            sb.AppendLine("hpm_fill_names(&snap);");
-            sb.AppendLine("hpm_format_csv_header(buf, &snap);");
-            sb.AppendLine("printf(\"%s\\n\", buf);");
+            //sb.AppendLine("write_csr(mcountinhibit, -1);");
+            //sb.AppendLine("hpm_snapshot_t snap;");
+            //sb.AppendLine("char buf[2048];");
+            //sb.AppendLine("hpm_fill_names(&snap);");
+            //sb.AppendLine("hpm_format_csv_header(buf, &snap);");
+            //sb.AppendLine("printf(\"%s\\n\", buf);");
 
             for (int i = 0; i < Counts.Length; i++)
             {
@@ -84,7 +84,7 @@ namespace AsmGen
                 }
 
                 line_to_append = new string(
-                    "    stats_csv_self_managed(" +
+                    "    stats(" +
                     (hasPrepArray?"ptr = ":"") +
                     Prefix + "__" +
                     Counts[i] +
