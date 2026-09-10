@@ -5,9 +5,27 @@ This repository contans a port of the Microbenchmark Generator, included in the 
 The Microbenchmark Generator, written in C#, instantiates a set of benchmarks in Assembler+C language aimed at characterization of several parameters of a CPU (sizes of ROB buffer, LD/ST queues, BTB buffers, ...).
 
 The repository includes the follwing modifications to the Microbenchmark Generator:
-- All dependencies with Linux/POSIX have been removed, as the resulting Assembler/C files generated are to be executed in baremetal
-- The datastructures originally allocated in dynamic memory have been moved to static memory, avoiding dependency on malloc(..).
-- Region of interest of each benchmark has been instrumented with the stats(...) function used in the risc-v unit tests repository, enabling to obtain cycles and number of instructions, based on RISC-V's mcycle and minstret CSRs.
-- Added an XML-based strategy for configuration of parameter ranges to be tested by each microbenchmark (see [AsmGen/test.json](AsmGen/tests.json)), enabling easier integration of the benchmark suite in automated environments (e.g., CI).
+- All dependencies with Linux/POSIX have been removed, allowing the resulting generated benchmarks to be compiled for baremetal.
+- The data structures originally allocated in dynamic memory have been moved to static memory, avoiding dependency on malloc(..).
+- Region of interest of each benchmark has been instrumented with the stats(...) macro used in the risc-v unit tests repository, enabling to obtain cycles and number of instructions, based on RISC-V's mcycle and minstret CSRs.
+- Added an XML-based strategy for configuration of parameter ranges to be tested by each microbenchmark (see [AsmGen/test.json](AsmGen/tests.json)), enabling easier integration of the benchmark suite in automated environments, CI, etc.
 - Changes in the size and stride of the chasing pointer (latency list) being used by most benchmarks, in order to speed up execution of the benchmark in lesser powerful environments (e.g., RTL simulation), while keeping the high miss rate needed by each benchmark.
 - Added environment files ([common](common), [env](env)) allowing to build binaries of the generated benchmarks targetting the runtime environment used by risc-v tests.
+
+# Building
+
+C# solution in [AsmGen](AsmGen) can be opened with Visual Studio 2022. After building with Visual Studio, call the resulting executable with `AsmGen <json_file> [output_directory]` to generate the benchmarks.
+
+Provided [Makefile](Makefile) generates and builds individual .elf files for each benchmark, assuming that (.NET for Linux)[https://learn.microsoft.com/en-us/dotnet/core/install/linux] is installed. Baremetal binaries for all benchmarks specified in [AsmGen/tests.json](AsmGen/tests.json) can be built with:
+
+
+    $ git clone https://github.com/riscv/riscv-tests    
+    $ make    
+
+Generated sources will appear in `AsmGen/output` directory, and executable .riscv binaries will be placed in `bin`.
+
+# Test with Spike
+
+
+
+
