@@ -26,6 +26,8 @@ Generated sources will appear in `AsmGen/output` directory, and executable .risc
 
 # Test with Spike
 
-The resulting benchmarks can be directly executed in Spike RISC-V ISA emulator. After installing spike, as per [https://github.com/riscv-software-src/riscv-isa-sim], run them using spike with `spike bin\<<benchmark_name.elf>>`
+The resulting benchmarks can be directly executed in Spike RISC-V ISA emulator. After installing spike, as per [https://github.com/riscv-software-src/riscv-isa-sim], run them using spike with:
+
+    $ spike bin\benchmark_name.elf
 
 
