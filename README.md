@@ -1,6 +1,6 @@
 # RVChowder
 
-This repository contans a port of the Microbenchmark Generator, included in the [Clammicrobench benchmark suite](https://github.com/clamchowder/Microbenchmarks), to the environment used by the [risc-v tests](https://github.com/riscv-software-src/riscv-tests) repository from [RISC-V International](https://riscv.org/), in turn based on the [RISC-V's proxy kernel](https://github.com/riscv-software-src/riscv-pk) runtime environment for baremetal.
+This repository contans a port of the Microbenchmark Generator, included in the [Clammicrobench benchmark suite](https://github.com/clamchowder/Microbenchmarks), to the environment used by the [risc-v tests](https://github.com/riscv-software-src/riscv-tests) repository from [RISC-V International](https://riscv.org/), which is based on the [RISC-V's proxy kernel](https://github.com/riscv-software-src/riscv-pk) runtime environment for baremetal.
 
 The Microbenchmark Generator, written in C#, instantiates a set of benchmarks in Assembler+C language aimed at characterization of several parameters of a CPU (sizes of ROB buffer, LD/ST queues, BTB buffers, ...).
 
