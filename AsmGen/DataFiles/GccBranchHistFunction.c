@@ -14,6 +14,9 @@ static inline uint64_t read_cycles() {
 float runBranchHistTest(uint32_t historyLen, uint32_t branchCountIdx, int random, int max_iterations) {    
     uint32_t branchCount = branchCounts[branchCountIdx];
     uint64_t iterations = max_iterations / branchCount;
+
+    if (iterations == 0) iterations = 1;
+
     uint64_t(*branchtestFunc)(uint64_t, uint32_t**, uint32_t) __attribute((sysv_abi)) = branchtestFuncArr[branchCountIdx];
     float onesCount = 0.0f;
         
