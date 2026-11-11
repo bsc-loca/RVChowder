@@ -10,6 +10,8 @@ The repository includes the follwing modifications to the Microbenchmark Generat
 - Region of interest of each benchmark has been instrumented with the stats(...) macro used in the risc-v unit tests repository, enabling to obtain cycles and number of instructions, based on RISC-V's mcycle and minstret CSRs.
 - Added an XML-based strategy for configuration of parameter ranges to be tested by each microbenchmark (see [AsmGen/test.json](AsmGen/tests.json)), enabling easier integration of the benchmark suite in automated environments, CI, etc.
 - Changes in the size and stride of the chasing pointer (latency list) being used by most benchmarks, in order to speed up execution of the benchmark in lesser powerful environments (e.g., RTL simulation), while keeping the high miss rate needed by each benchmark.
+   - Size can be controlled by modifying value for variables `datasetSize` and `doubleDatasetSize` in <AsmGen/Program.cs>
+   - Stride size can be controlled by modifying last parameter in call to `preplatencyarr2` in <AsmGen/UarchTest.cs>
 - Added environment files ([common](common), [env](env)) allowing to build binaries of the generated benchmarks targetting the runtime environment used by risc-v tests.
 
 # Building
@@ -30,4 +32,12 @@ The resulting benchmarks can be directly executed in Spike RISC-V ISA emulator. 
 
     $ spike bin\benchmark_name.riscv
 
+# Adding tests
+
+New tests ca
+
+# Licenses
+
+- Clamchowder benchmarks ([Clammicrobench benchmark suite](https://github.com/clamchowder/Microbenchmarks)): See <AsmGen/LICENSE>.
+- Risc-v tests ([risc-v tests](https://github.com/riscv-software-src/riscv-tests)): See <common/LICENSE> and <env/LICENSE>.
 
