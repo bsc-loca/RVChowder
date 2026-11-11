@@ -10,8 +10,8 @@ The repository includes the follwing modifications to the Microbenchmark Generat
 - Region of interest of each benchmark has been instrumented with the stats(...) macro used in the risc-v unit tests repository, enabling to obtain cycles and number of instructions, based on RISC-V's mcycle and minstret CSRs.
 - Added an XML-based strategy for configuration of parameter ranges to be tested by each microbenchmark (see [AsmGen/test.json](AsmGen/tests.json)), enabling easier integration of the benchmark suite in automated environments, CI, etc.
 - Changes in the size and stride of the chasing pointer (latency list) being used by most benchmarks, in order to speed up execution of the benchmark in lesser powerful environments (e.g., RTL simulation), while keeping the high miss rate needed by each benchmark.
-   - Size can be controlled by modifying value for variables `datasetSize` and `doubleDatasetSize` in <AsmGen/Program.cs>
-   - Stride size can be controlled by modifying last parameter in call to `preplatencyarr2` in <AsmGen/UarchTest.cs>
+   - Size can be controlled by modifying value for variables `datasetSize` and `doubleDatasetSize` in <AsmGen/Program.cs>.
+   - Stride size can be controlled by modifying last parameter in call to `preplatencyarr2` in <AsmGen/UarchTest.cs>, inside `GenerateTestBlock`.
 - Added environment files ([common](common), [env](env)) allowing to build binaries of the generated benchmarks targetting the runtime environment used by risc-v tests.
 
 # Building
@@ -34,7 +34,8 @@ The resulting benchmarks can be directly executed in Spike RISC-V ISA emulator. 
 
 # Adding tests
 
-New tests ca
+Create new tests by adding a new file and C# class inside directory <AsmGen/tests>. The new class must derive from class `UarchTest`, and provide value for its properties, plus abstract methods.
+The class name will become the test name to be instantiated in the JSON file specifying the tests to generate (<AsmGen/test.json> is provided as example). Parameters to specify in the JSON file for each of the tests, are the arguments that the constructor of that class will accept.
 
 # Licenses
 
