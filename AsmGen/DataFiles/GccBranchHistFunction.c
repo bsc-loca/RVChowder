@@ -17,7 +17,7 @@ float runBranchHistTest(uint32_t historyLen, uint32_t branchCountIdx, int random
 
     if (iterations == 0) iterations = 1;
 
-    uint64_t(*branchtestFunc)(uint64_t, uint32_t**, uint32_t) __attribute((sysv_abi)) = branchtestFuncArr[branchCountIdx];
+    uint64_t(*branchtestFunc)(uint64_t, uint32_t**, uint32_t) = branchtestFuncArr[branchCountIdx];
     float onesCount = 0.0f;
         
 
