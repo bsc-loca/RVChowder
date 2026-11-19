@@ -8,7 +8,7 @@ ENV_DIR    := env
 
 # --- Toolchain ---
 CC       := riscv64-unknown-elf-gcc
-CFLAGS   := -march=rv64gc -mabi=lp64d -static -O2 -mcmodel=medany -fno-builtin-printf
+CFLAGS   := -march=rv64gc -mabi=lp64d -static -O2 -mcmodel=medany -fno-builtin-printf -DPREALLOCATE
 LDFLAGS  := -nostartfiles --specs=picolibc.specs -T$(COMMON_DIR)/test.ld
 
 DOTNET := dotnet
