@@ -42,5 +42,5 @@ The class name will become the test name to be instantiated in the JSON file spe
 - Clamchowder benchmarks ([Clammicrobench benchmark suite](https://github.com/clamchowder/Microbenchmarks)): See [AsmGen/LICENSE](AsmGen/LICENSE).
 - Risc-v tests ([risc-v tests](https://github.com/riscv-software-src/riscv-tests)): See [common/LICENSE](common/LICENSE) and [env/LICENSE](env/LICENSE).
 
-The modifications in the code, listed in [RVChowder](#rvchowder) section, are licensed under the Apache 2.0 license ((LICENSE 2.0)[LICENSE-2.0.txt]).
+The modifications in the code, listed in [RVChowder](#rvchowder) section, are licensed under the Apache 2.0 license ([LICENSE 2.0](LICENSE-2.0.txt)).
 
