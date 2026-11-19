@@ -57,7 +57,7 @@ namespace AsmGen
             {
                 if (isa == IUarchTest.ISA.mips64 || isa == IUarchTest.ISA.riscv)
                 {
-                    sb.AppendLine("    preplatencyarr2(A, DATASET_SIZE_UINT64, 8 * 1024);\n");
+                    sb.AppendLine("    preplatencyarr2(A, DATASET_SIZE_UINT64, DATASET_STRIDE);\n");
                 }
             }
 

@@ -20,18 +20,18 @@ namespace AsmGen
         public static string DataFilesDir = "DataFiles";
 
         static int structTestIterations = 1000;
-        static int iterations = 100 * structTestIterations;
-        //static int latencyListSize = 131072 * 1024 / 4; // 128 MB
-        //static int latencyListSize = 28554; // 128 MB
-        static int datasetSize = 256 * 1024; // 256 KB, what will be traversed in strides of 8KB
-        static int doubleDatasetSize = 16 * sizeof(double); // 128 KB, what will be traversed in strides of 8KB
+        static int iterations = 100 * structTestIterations;         
         static string outputDir = "output";
+
+            // default sizes for dataset and strides, in bytes
+        static int datasetSize       = 256 * 1024;
+        static int datasetStride     = 8 * 1024;
+        static int doubleDatasetSize = 256 * 1024;
 
         static void Main(string[] args)
         {
             List<IUarchTest> tests = new List<IUarchTest>();
 
-#if JSON_INPUT
             if (args.Length == 0)
             {
                 Console.WriteLine("Usage: <program> <json_file> [output_directory]");
@@ -69,8 +69,7 @@ namespace AsmGen
 
             foreach (var testClass in testClasses)
             {
-                string testName = testClass.Key;
-                //string testName = testFullName.Split('_')[0]
+                string testName = testClass.Key;                
                 var setOfParams = testClass.Value;
 
                     // Traverse set of params - each set of parameters instantiated as a 'testName' test
@@ -161,101 +160,7 @@ namespace AsmGen
                                        
                 }
             }            
-#else
-                    // instantiation of tests here has been moved to JSON-based strategy
 
-            tests.Add(new RobTest(12, 800, 1, initialDependentBranch: false, 1000));
-
-            tests.Add(new BtbTest(4, BtbTest.BranchType.Unconditional, 100000));
-            tests.Add(new BtbTest(8, BtbTest.BranchType.Unconditional, 100000));
-            tests.Add(new BtbTest(16, BtbTest.BranchType.Unconditional, 100000));
-            tests.Add(new BtbTest(32, BtbTest.BranchType.Unconditional, 100000));
-            tests.Add(new BtbTest(64, BtbTest.BranchType.Unconditional, 100000));
-
-            tests.Add(new BtbTest(4, BtbTest.BranchType.Conditional, 100000));
-            tests.Add(new BtbTest(8, BtbTest.BranchType.Conditional, 100000));
-            tests.Add(new BtbTest(16, BtbTest.BranchType.Conditional, 100000));
-            tests.Add(new BtbTest(32, BtbTest.BranchType.Conditional, 100000));
-
-            tests.Add(new BranchHistoryTest(10000));
-
-            //tests.Add(new MaskRfTest(32, 256, 1));
-
-            //tests.Add(new IdrfTest(32, 192, 1));
-            //tests.Add(new ZeroRobTest(12, 240, 1, initialDependentBranch: false));
-
-            tests.Add(new IntRfTest(32, 240, 1, initialDependentBranch: false));
-            tests.Add(new FpRfTest(32, 240, 1, initialDependentBranch: false)); ;
-
-            //tests.Add(new FlagRfTest(8, 240, 1, initialDependentBranch: false));
-
-            tests.Add(new LdqTest(10, 240, 1, initialDependentBranch: false));
-            tests.Add(new StqTest(4, 240, 1, initialDependentBranch: false, spaced: true));
-
-            //tests.Add(new MixIntVec128RfTest(4, 600, 1, initialDependentBranch: false));
-
-            tests.Add(new AddSchedTest(16, 100, 1, 1000));
-
-            //tests.Add(new PdepSchedTest(10, 100, 1));
-            //tests.Add(new RorSchedTest(10, 110, 1));
-            //tests.Add(new ShlSchedTest(10, 100, 1));
-
-            tests.Add(new MulSchedTest(4, 64, 1, 1000));
-
-            //tests.Add(new LeaSchedTest(4, 64, 1));
-            //tests.Add(new MaddSchedTest(4, 64, 1));
-
-            tests.Add(new JumpSchedTest(4, 64, 1, 1000));
-
-            //tests.Add(new JumpNsqTest(4, 80, 1));
-            //tests.Add(new MixJumpStoreSchedTest(4, 100, 1));
-            //tests.Add(new MixJumpStoreDataSched(4, 100, 1));
-            ////tests.Add(new MixJumpThenAddSched(20, 160, 1));
-            //tests.Add(new TakenJumpSchedTest(4, 64, 1));
-
-            tests.Add(new LoadSchedTest(4, 72, 1, 1000));
-
-            //tests.Add(new StoreNsq(4, 100, 1));
-            //tests.Add(new LoadNsq(10, 100, 1));
-
-            tests.Add(new MixLoadStoreSched(20, 150, 1, 1000));
-            tests.Add(new StoreSchedTest(4, 72, 1, 1000));
-
-            //tests.Add(new StoreDataNsq(20, 70, 1));
-            //tests.Add(new StoreDataSchedTest(4, 80, 1));
-            //tests.Add(new MixAddJumpSchedTest(64, 100, 1));
-
-            tests.Add(new FaddSchedTest(30, 250, 1, 1000));
-            tests.Add(new FmulSchedTest(30, 250, 1, 1000));
-
-            //tests.Add(new FcmpSchedTest(10, 60, 1));
-            //tests.Add(new JsCvtSched(8, 120, 1));
-            //tests.Add(new MixAddvJsCvtSched(8, 120, 1));
-            //tests.Add(new AddvSched(8, 120, 1));
-            //tests.Add(new FmovSched(8, 120, 1));
-            //tests.Add(new FaddNsq(4, 64, 1, 110));
-            //tests.Add(new AddNsq(4, 128, 1, 128));
-            //tests.Add(new Fadd128SchedTest(4, 160, 1));
-            //tests.Add(new Fadd256SchedTest(4, 160, 1));
-            //tests.Add(new Fma256SchedTest(4, 160, 1));
-            //tests.Add(new CvtSchedTest(4, 180, 1));
-            //tests.Add(new Fadd128RfTest(200, 400, 1, false));
-            //tests.Add(new Fadd256RfTest(50, 300, 1, Fadd256RfTest.TestMode.none));
-
-            tests.Add(new ReturnStackTest(1, 128, 1, 1000));
-
-            //tests.Add(new BranchBufferTest(4, 200, 1, initialDependentBranch: false));
-            //tests.Add(new TakenBranchBufferTest(4, 200, 1, initialDependentBranch: false));
-            //tests.Add(new MixBranchStoreTest(4, 100, 1, initialDependentBranch: true));
-            //tests.Add(new IndirectBranchTest(false));
-
-            //tests.Add(new NopLoopTest(512, 1));
-            //tests.Add(new AddLoopTest(4, 100, 1));
-            //tests.Add(new AeseSchedTest(4, 180, 1));
-            //tests.Add(new VecMulNsq(4, 160, 1, 160));
-            //tests.Add(new FpStoreDataNsqTest(10, 115, 1));
-            //tests.Add(new MmxRfTest(20, 200, 1));
-#endif
             List<Task> tasks = new List<Task>();
             //tasks.Add(Task.Run(() => GenerateCFile(tests, IUarchTest.ISA.amd64)));
             //tasks.Add(Task.Run(() => GenerateCFile(tests, IUarchTest.ISA.aarch64)));
@@ -278,6 +183,28 @@ namespace AsmGen
             GenerateMakefile();
         }
 
+        static void ApplyDatasets(JsonElement ds)
+        {
+            foreach (JsonProperty p in ds.EnumerateObject())
+            {
+                if (p.Name.Equals("datasetSizeKiB", StringComparison.OrdinalIgnoreCase))
+                    datasetSize = KiBToBytes(p);
+                else if (p.Name.Equals("datasetStrideKiB", StringComparison.OrdinalIgnoreCase))
+                    datasetStride = KiBToBytes(p);
+                else if (p.Name.Equals("doubleDatasetSizeKiB", StringComparison.OrdinalIgnoreCase))
+                    doubleDatasetSize = KiBToBytes(p);
+                else
+                    Console.WriteLine($"Unknown key '{p.Name}' in datasets, ignored.");
+            }
+        }
+
+        static int KiBToBytes(JsonProperty p)
+        {
+            if (p.Value.ValueKind != JsonValueKind.Number || !p.Value.TryGetInt32(out int kib) || kib <= 0)
+                throw new InvalidDataException($"datasets.{p.Name} must be a positive integer (KiB), got {p.Value}");
+            return checked(kib * 1024);   // throws OverflowException above ~2 GiB
+        }
+
         static void GenerateCFile(IUarchTest test, IUarchTest.ISA isa)
         {
             StringBuilder sb = new StringBuilder();            
@@ -287,13 +214,13 @@ namespace AsmGen
             
             if (test.SupportsIsa(isa))
             {
-                test.GenerateExternLines(sb);
-            //    Console.WriteLine("Test " + test.Prefix + " supports ISA " + isa);
+                test.GenerateExternLines(sb);            
             }
 
             if (test.hasPrepArray)
             {
                 sb.AppendLine($"\n#define DATASET_SIZE_UINT64 {datasetSize}\n");
+                sb.AppendLine($"\n#define DATASET_STRIDE {datasetStride}\n");
                 sb.AppendLine($"\n#define DATASET_SIZE_DOUBLE {doubleDatasetSize}\n");
 
                 // no indexed addressing mode on these architectures, so make sure we can do pointer
@@ -307,17 +234,15 @@ namespace AsmGen
             }
             
             AddCommonInitCode(sb, test);
-            if (test.SupportsIsa(isa)) test.GenerateTestBlock(sb, isa);            
+            if (test.SupportsIsa(isa)) test.GenerateTestBlock(sb, isa);
             AddCommonEndCode(sb);
-
-            //File.WriteAllText("clammicrobench_" + isa.ToString() + ".c", sb.ToString());
+            
             Directory.CreateDirectory(outputDir + "/" + test.Prefix); // will create directory if doesn't exist
             File.WriteAllText(outputDir + "/" + test.Prefix + "/" + test.Prefix + ".c", sb.ToString());
         }
 
         static void GenerateAsmFile(IUarchTest test, IUarchTest.ISA isa)
-        {
-            //string filename = "clammicrobench_" + isa.ToString() + ".S";
+        {            
             string filename = outputDir + "/" + test.Prefix + "/" + test.Prefix + ".S";
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(".text");
