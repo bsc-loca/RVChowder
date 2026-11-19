@@ -56,6 +56,9 @@ namespace AsmGen
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
                 // format of the JSON file is:
+                //  "datasets" : {                            /* optional, global; values in KiB, unset keys keep their defaults */
+                //      "datasetSizeKiB": 64, "datasetStrideKiB": 4, "doubleDatasetSizeKiB": 1024
+                //  },
                 //  "testName_1" : [                          /* testName_1 needs to be a name of a class within tests/ directory */
                 //      { "param1":value, "param2":value, ... }         /* params for 1st instantiation of 'testName_1' */  
                 //      { "param1":value, "param2":value, ... }         
@@ -65,7 +68,27 @@ namespace AsmGen
                 //      { "param1":value, "param2":value, ... }         
                 //      ....
                 //  ]
-            var testClasses = JsonSerializer.Deserialize<Dictionary<string, List<Dictionary<string, object>>>>(json, options);
+
+            var testClasses = new Dictionary<string, List<Dictionary<string, object>>>();
+
+            using (JsonDocument doc = JsonDocument.Parse(json))
+            {
+                foreach (JsonProperty section in doc.RootElement.EnumerateObject())
+                {
+                    if (section.Name.Equals("datasets", StringComparison.OrdinalIgnoreCase))
+                    {
+                        ApplyDatasets(section.Value);
+                    }
+                    else
+                    {
+                        testClasses[section.Name] =
+                            section.Value.Deserialize<List<Dictionary<string, object>>>(options);
+                    }
+                }
+            }
+
+            Console.WriteLine($"Datasets: size={datasetSize} B, stride={datasetStride} B, double={doubleDatasetSize} B");
+
 
             foreach (var testClass in testClasses)
             {
