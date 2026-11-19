@@ -277,7 +277,7 @@ namespace AsmGen
         public void GenerateExternLines(StringBuilder sb)
         {
             for (int i = 0; i < branchCounts.Length; i++)
-                sb.AppendLine("extern uint64_t " + Prefix + branchCounts[i] + $"({FunctionDefinitionParameters}) __attribute((sysv_abi));");
+                sb.AppendLine("extern uint64_t " + Prefix + branchCounts[i] + $"({FunctionDefinitionParameters});");
 
 
             sb.AppendLine("\n");
@@ -305,7 +305,7 @@ namespace AsmGen
             for (int i = 1; i < historyCounts.Length; i++) sb.Append(", " + historyCounts[i]);
             sb.AppendLine(" };");
             sb.AppendLine("\n");
-            if (gcc) sb.AppendLine($"uint64_t (__attribute((sysv_abi)) *branchtestFuncArr[{branchCounts.Length}])(uint64_t iterations, uint32_t **arr, uint32_t arrLen);");
+            if (gcc) sb.AppendLine($"uint64_t (*branchtestFuncArr[{branchCounts.Length}])(uint64_t iterations, uint32_t **arr, uint32_t arrLen);");
             else sb.AppendLine($"uint64_t (*branchtestFuncArr[{branchCounts.Length}])(uint64_t iterations, uint32_t **arr, uint32_t arrLen);");
             sb.AppendLine("\n");
             sb.AppendLine("float resultsRandom[MAX_BRANCH_COUNT][sizeof(branchHistoryLengths) / sizeof(uint32_t)];");

@@ -8,6 +8,8 @@ extern void setStats(int enable);
 #include <stdint.h>
 #include <stdatomic.h>
 
+extern int printf(const char* fmt, ...);
+
 #define static_assert(cond) switch(0) { case 0: case !!(long)(cond): ; }
 
 static int verify(int n, const volatile int* test, const int* verify)
