@@ -1,4 +1,9 @@
 {
+  "datasets": {
+    "datasetSizeKiB": 256,
+    "datasetStrideKiB": 8,
+    "doubleDatasetSizeKiB": 256
+  },
   "BtbTest": [
     {
       "spacing": 4,

@@ -10,7 +10,7 @@ float runIndirectBranchTest(uint32_t branchCountIdx, uint32_t targetCountIdx, ui
     uint32_t branchCount = indirectBranchCounts[branchCountIdx];
     uint32_t targetCount = indirectBranchTargetCounts[targetCountIdx];
     uint64_t iterations = 80000000 / branchCount;
-    uint64_t(*branchtestFunc)(uint64_t, uint32_t**, uint32_t, uint64_t **) __attribute((sysv_abi)) = indirectBranchTestFuncArr[branchCountIdx][targetCountIdx];
+    uint64_t(*branchtestFunc)(uint64_t, uint32_t**, uint32_t, uint64_t **)) = indirectBranchTestFuncArr[branchCountIdx][targetCountIdx];
 
     // generate an array containing jump target indexes for every branch
     uint32_t** testArrToArr = (uint32_t**)malloc(sizeof(uint32_t*) * branchCount);

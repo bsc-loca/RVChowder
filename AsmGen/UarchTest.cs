@@ -46,7 +46,7 @@ namespace AsmGen
         {
             for (int i = 0; i < Counts.Length; i++)
             {
-                sb.AppendLine("extern uint64_t *" + Prefix + "__" + Counts[i] + $"({FunctionDefinitionParameters}) __attribute((sysv_abi));");
+                sb.AppendLine("extern uint64_t *" + Prefix + "__" + Counts[i] + $"({FunctionDefinitionParameters});");
             }
         }
 
@@ -57,7 +57,7 @@ namespace AsmGen
             {
                 if (isa == IUarchTest.ISA.mips64 || isa == IUarchTest.ISA.riscv)
                 {
-                    sb.AppendLine("    preplatencyarr2(A, DATASET_SIZE_UINT64, 8 * 1024);\n");
+                    sb.AppendLine("    preplatencyarr2(A, DATASET_SIZE_UINT64, DATASET_STRIDE);\n");
                 }
             }
 
