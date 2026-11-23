@@ -331,8 +331,8 @@ namespace AsmGen
                     // arrays include a zeroed section of 8192 / sizeof(double) at the end. This may be used in the benchmark to detect
                     // accesses out of the non-zeroed area (eg. end of chasing pointer)
                 sb.AppendLine("");
-                sb.AppendLine("double dblArr[DATASET_SIZE_DOUBLE / sizeof(double) + 8192 / sizeof(double) ] __attribute__((aligned(64)));");
-                sb.AppendLine("uint64_t A[DATASET_SIZE_UINT64 / sizeof(uint64_t)  + 8192 / sizeof(uint64_t) ]  __attribute__((aligned(64)));");                
+                sb.AppendLine("double dblArr[DATASET_SIZE_DOUBLE / sizeof(double) + DATASET_STRIDE / sizeof(double) ] __attribute__((aligned(64)));");
+                sb.AppendLine("uint64_t A[DATASET_SIZE_UINT64 / sizeof(uint64_t)  + DATASET_STRIDE / sizeof(uint64_t) ]  __attribute__((aligned(64)));");                
                 sb.AppendLine("");
             }
 
