@@ -18,7 +18,7 @@ The repository includes the follwing modifications to the Microbenchmark Generat
 The provided [Makefile](Makefile) generates and builds individual elf files for each benchmark, assuming that [.NET for Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux) is installed. Baremetal binaries for all benchmarks specified in [AsmGen/tests.json](AsmGen/tests.json) can be built with:
 
 
-    $ git clone https://gitlab.bsc.es/jjorba/rvchowder
+    $ git clone [https://gitlab.bsc.es/jjorba/rvchowder](https://github.com/bsc-loca/RVChowder)
     $ make    
 
 Generated sources for each benchmark will appear in `AsmGen/output` directory, and their corresponding executable .riscv binaries will be placed in `bin`.
